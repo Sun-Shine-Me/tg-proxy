@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2AABEE">
+  <meta name="description" content="Проверенные MTProto-прокси для подключения к Telegram.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/tg-icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png" sizes="180x180">
+  <title>Доступ к Telegram — рабочие прокси</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6fb; --surface: #fff; --text: #172033; --muted: #64708a;
+      --line: #e4e9f2; --accent: #2878f0; --accent-strong: #1762d1;
+      --good: #16865b; --shadow: 0 16px 48px rgba(34, 55, 92, .09);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #101521; --surface: #191f2e; --text: #edf2ff; --muted: #a4afc4;
+        --line: #2b3447; --accent: #70a7ff; --accent-strong: #8bb6ff;
+        --good: #5dd6a0; --shadow: 0 16px 48px rgba(0, 0, 0, .22); }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 32px 16px; background:
+      radial-gradient(ellipse at 50% -20%, rgba(40,120,240,.12), transparent 55%), var(--bg);
+      color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { width: min(100%, 720px); margin: 0 auto; }
+    header { text-align: center; padding: 20px 8px 18px; }
+    .brand { display: block; width: 52px; height: 52px; margin: 0 auto 12px;
+      border-radius: 50%; box-shadow: 0 8px 20px rgba(42,171,238,.28); }
+    h1 { margin: 0; font-size: clamp(30px, 8vw, 42px); letter-spacing: -.04em; line-height: 1.12; }
+    .subtitle { margin: 10px 0 0; color: var(--muted); }
+    .install-row { display: flex; justify-content: center; align-items: center; margin: 18px 0 0; }
+    .install-button { min-height: 42px; padding: 9px 16px; border: 0; border-radius: 12px;
+      background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--accent-strong);
+      font: inherit; font-weight: 700; cursor: pointer; }
+    .updated { margin: 10px 2px 0; color: var(--muted); font-size: 13px; text-align: center; }
+    .modal[hidden] { display: none; }
+    .modal { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
+      padding: 20px; background: rgba(16, 21, 33, .46); }
+    .modal-card { width: min(100%, 380px); padding: 20px 18px 16px; border: 1px solid var(--line);
+      border-radius: 18px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+    .modal-card p { margin: 0; }
+    .toast { position: fixed; z-index: 30; left: 50%; bottom: 24px; transform: translateX(-50%);
+      max-width: min(92vw, 360px); padding: 11px 16px; border-radius: 12px; background: #172033;
+      color: #fff; font-size: 14px; font-weight: 650; text-align: center; box-shadow: var(--shadow); }
+    .toast[hidden] { display: none; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .modal-actions button { min-width: 84px; min-height: 40px; padding: 8px 14px; border-radius: 11px;
+      font: inherit; font-weight: 700; cursor: pointer; }
+    .modal-no { border: 1px solid var(--line); background: transparent; color: var(--text); }
+    .modal-yes { border: 0; background: var(--accent); color: #fff; }
+    .status-card, .proxy-card, .note { border: 1px solid var(--line); border-radius: 20px;
+      background: var(--surface); box-shadow: var(--shadow); }
+    .status-card { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 18px 20px; margin: 18px 0 12px; }
+    .status { display: flex; align-items: center; gap: 9px; min-width: 0; font-weight: 650; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--good);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--good) 15%, transparent); }
+    .dot.empty { background: #d78a29; box-shadow: 0 0 0 4px rgba(215,138,41,.15); }
+    .count { display: flex; align-items: center; justify-content: flex-end; flex: 0 0 auto;
+      color: var(--text); text-align: right; }
+    .count strong { color: var(--text); font-size: 18px; line-height: 1; }
+    .primary { display: flex; justify-content: center; align-items: center; min-height: 60px;
+      margin: 0 0 26px; padding: 14px 20px; border-radius: 16px; background: var(--accent);
+      color: #fff; font-size: 17px; font-weight: 750; text-align: center; text-decoration: none;
+      box-shadow: 0 10px 24px rgba(40,120,240,.23); transition: transform .15s, background .15s; }
+    .primary:hover { background: var(--accent-strong); transform: translateY(-1px); }
+    .primary.disabled { opacity: .55; pointer-events: none; }
+    h2 { margin: 0 0 12px; font-size: 19px; letter-spacing: -.02em; }
+    .proxy-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 18px; }
+    .proxy-card { display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      min-width: 0; padding: 15px 16px; box-shadow: none; }
+    .proxy-info { min-width: 0; }
+    .proxy-number { display: inline-grid; place-items: center; width: 28px; height: 28px; flex: 0 0 28px;
+      border-radius: 9px; background: color-mix(in srgb, var(--accent) 13%, var(--surface));
+      color: var(--accent-strong); font-size: 13px; font-weight: 750; }
+    .proxy-details { display: flex; align-items: flex-start; gap: 10px; min-width: 0; flex: 1 1 auto; }
+    .server { overflow-wrap: break-word; font-weight: 700; }
+    .meta { margin-top: 3px; color: var(--muted); font-size: 13px; }
+    .actions { display: flex; flex: 0 0 auto; gap: 7px; }
+    .button { min-height: 38px; padding: 8px 11px; border: 1px solid var(--line);
+      border-radius: 11px; background: transparent; color: var(--text); font: inherit;
+      font-size: 13px; font-weight: 650; text-decoration: none; cursor: pointer; }
+    .button.connect { border-color: transparent; background: color-mix(in srgb, var(--accent) 13%, var(--surface));
+      color: var(--accent-strong); }
+    .empty { padding: 22px; color: var(--muted); text-align: center; }
+    .note { margin: 0 0 16px; padding: 14px 16px; border-width: 2px;
+      border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+      color: var(--text); font-size: 15px; font-weight: 750; line-height: 1.45;
+      text-align: center; box-shadow: none; }
+    .note p { margin: 0; text-wrap: balance; }
+    @media (max-width: 480px) {
+      body { padding: 16px 13px 22px; } header { padding-top: 20px; }
+      .status-card { padding: 15px; } .proxy-card { align-items: flex-start; padding: 13px; }
+      .actions { flex-direction: column; } .button { min-width: 87px; text-align: center; }
+      .note { padding: 12px 13px; font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img class="brand" src="./icons/tg-icon-192.png" width="52" height="52" alt="">
+      <h1>Доступ к Telegram</h1>
+      <p class="subtitle">Подборка проверенных MTProto-прокси</p>
+      <div class="install-row">
+        <button class="install-button" type="button" id="install-button">Установить ярлык на стол</button>
+      </div>
+      <p class="updated" id="updated"></p>
+    </header>
+    <section class="status-card" aria-label="Статус прокси">
+      <div class="status"><span class="dot" id="status-dot"></span><span id="status-text">Проверяем серверы</span></div>
+      <div class="count"><strong id="proxy-count">0</strong></div>
+    </section>
+    <aside class="note">
+      <p>Нажмите "Подключить" → откроется Telegram → "Проверить" и если ОК "Подключить"</p>
+    </aside>
+    <a class="primary disabled" id="best-proxy" href="#" aria-disabled="true">Подключить лучший прокси</a>
+    <section>
+      <h2>Доступные серверы</h2>
+      <div class="proxy-list" id="proxy-list"></div>
+    </section>
+  </main>
+  <div class="modal" id="install-dialog" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="install-dialog-text">
+      <p id="install-dialog-text">Сохраните эту страницу на главный экран телефона, чтобы всегда иметь рабочие прокси под рукой.</p>
+      <div class="modal-actions">
+        <button class="modal-no" type="button" id="install-no">Нет</button>
+        <button class="modal-yes" type="button" id="install-yes">Да</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="install-toast" hidden>Добавьте страницу через меню браузера</div>
+  <script>
+    let DATA = {"updated_at":"2026-12-24T04:39:53+00:00","updated_at_msk":"24.12.2026 07:39","count":100,"proxies":[{"server":"62.60.223.60","port":8080,"secret":"EERighJJvXrFGRMCIMJdCQ","channels":["TProxyRU"],"ping_ms":137.8},{"server":"62.60.223.70","port":8080,"secret":"EERighJJvXrFGRMCIMJdCQ","channels":["ProxyMTProto","TProxyRU"],"ping_ms":137.9},{"server":"85.133.196.80","port":8443,"secret":"EERighJJvXrFGRMCIMJdCQ","channels":["TProxyRU"],"ping_ms":137.9},{"server":"62.60.223.25","port":8080,"secret":"EERighJJvXrFGRMCIMJdCQ","channels":["TProxyRU"],"ping_ms":138.6},{"server":"85.133.219.34","port":8443,"secret":"EERighJJvXrFGRMCIMJdCQ","channels":["ProxyMTProto"],"ping_ms":140.9},{"server":"85.133.219.47","port":8443,"secret":"EERighJJvXrFGRMCIMJdCQ","channels":["ProxyMTProto"],"ping_ms":140.9},{"server":"85.133.219.42","port":8443,"secret":"EERighJJvXrFGRMCIMJdCQ","channels":["ProxyMTProto"],"ping_ms":141.8},{"server":"62.60.223.15","port":8080,"secret":"EERighJJvXrFGRMCIMJdCQ","channels":["TProxyRU"],"ping_ms":142.9},{"server":"62.60.223.65","port":8080,"secret":"EERighJJvXrFGRMCIMJdCQ","channels":["TProxyRU"],"ping_ms":144.5},{"server":"85.133.196.75","port":8443,"secret":"EERighJJvXrFGRMCIMJdCQ","channels":["TProxyRU"],"ping_ms":146.0},{"server":"62.60.223.10","port":8080,"secret":"EERighJJvXrFGRMCIMJdCQ","channels":["TProxyRU"],"ping_ms":146.3},{"server":"62.60.223.40","port":8080,"secret":"EERighJJvXrFGRMCIMJdCQ","channels":["TProxyRU"],"ping_ms":146.7},{"server":"85.133.219.17","port":8443,"secret":"EERighJJvXrFGRMCIMJdCQ","channels":["ProxyMTProto"],"ping_ms":147.2},{"server":"144.31.148.11","port":443,"secret":"db047914d9f76a203ca9e2d3d78edd03","channels":["TProxyRU"],"ping_ms":147.8},{"server":"62.60.223.45","port":8080,"secret":"EERighJJvXrFGRMCIMJdCQ","channels":["TProxyRU"],"ping_ms":149.0},{"server":"valenki.kemerovo.online","port":443,"secret":"eed80703ad02e82988a4b6b4d437fe2c9c76616c656e6b692e6b656d65726f766f2e6f6e6c696e65","channels":["ProxyMTProto","TProxyRU"],"ping_ms":149.4},{"server":"62.60.223.55","port":8080,"secret":"EERighJJvXrFGRMCIMJdCQ","channels":["ProxyMTProto","TProxyRU"],"ping_ms":150.4},{"server":"62.60.223.50","port":8080,"secret":"EERighJJvXrFGRMCIMJdCQ","channels":["TProxyRU"],"ping_ms":151.0},{"server":"85.133.219.43","port":8443,"secret":"EERighJJvXrFGRMCIMJdCQ","channels":["ProxyMTProto"],"ping_ms":151.8},{"server":"168.119.142.36","port":443,"secret":"3XnnAQIAAQAH8AMDhuJMOt0","channels":["ProxyMTProto"],"ping_ms":152.5},{"server":"91.107.180.53","port":443,"secret":"3XnnAQIAAQAH8AMDhuJMOt0","channels":["ProxyMTProto"],"ping_ms":152.9},{"server":"91.107.140.144","port":443,"secret":"3XnnAQIAAQAH8AMDhuJMOt0","channels":["ProxyMTProto"],"ping_ms":153.1},{"server":"clover.lanternmoss.top","port":8443,"secret":"ee84affbee5d2bf0499c219e77dc2bd548786170692e6f7a6f6e2e7275","channels":["MTProxy4free"],"ping_ms":157.6},{"server":"edge.lanternmoss.top","port":8443,"secret":"eeeb412b6cdc3b179f63eefdb41aa6a4fc786170692e6f7a6f6e2e7275","channels":["MTProxy4free"],"ping_ms":158.8},{"server":"pulse.lanternmoss.top","port":8443,"secret":"ee1396a4274bee22581729ef48554b4c0e786170692e6f7a6f6e2e7275","channels":["MTProxy4free"],"ping_ms":159.2},{"server":"cosmo.velvetoak.work","port":8443,"secret":"ee62775585e5e1fda76cafd20338e31b20786170692e6f7a6f6e2e7275","channels":["MTProxy4free"],"ping_ms":159.6},{"server":"quasar.velvetoak.work","port":8443,"secret":"ee5d7d9c041d8afd4d53bfca87d1eda16b786170692e6f7a6f6e2e7275","channels":["MTProxy4free"],"ping_ms":162.8},{"server":"onyx.lanternmoss.top","port":8443,"secret":"ee44a8049a5d308c177a8fc6366b090573786170692e6f7a6f6e2e7275","channels":["MTProxy4free"],"ping_ms":163.8},{"server":"foxcotton.valencaroast.com","port":8443,"secret":"ee266a7867d90561f739e46dac9d0960ed666f78636f74746f6e2e76616c656e6361726f6173742e636f6d","channels":["TProxyRU"],"ping_ms":164.1},{"server":"media.rabotaet.online","port":443,"secret":"ee12e7e5f961f258b04af168a1cba6318a6b696d612e7261626f746165742e6f6e6c696e65","channels":["ProxyMTProto","TProxyRU"],"ping_ms":165.1},{"server":"embercrystal.valencaroast.com","port":8443,"secret":"eeed1b5072b35c3f702548d837efff3b6c656d6265726372797374616c2e76616c656e6361726f6173742e636f6d","channels":["TProxyRU"],"ping_ms":165.7},{"server":"crest.hollowfern.sbs","port":8443,"secret":"ee1f215421cdb84b4a7d78eddba24b94c4786170692e6f7a6f6e2e7275","channels":["MTProxy4free"],"ping_ms":166.6},{"server":"volt.velvetoak.work","port":8443,"secret":"ee5b1b1a4bb31741f98a31e165307d3708786170692e6f7a6f6e2e7275","channels":["MTProxy4free"],"ping_ms":167.1},{"server":"sonic.velvetoak.work","port":8443,"secret":"eeedf0adb74c75c3ff6309566b8a0840d5786170692e6f7a6f6e2e7275","channels":["MTProxy4free"],"ping_ms":167.2},{"server":"media.kimt.click","port":443,"secret":"ee1b153cf06dbd43c6085c359a6702eb936d61782e6b696d742e636c69636b","channels":["ProxyMTProto"],"ping_ms":167.2},{"server":"baypath.valencaroast.com","port":8443,"secret":"ee65a5f91b1f1764efca6f3eac760863b3626179706174682e76616c656e6361726f6173742e636f6d","channels":["TProxyRU"],"ping_ms":167.2},{"server":"45.94.31.240","port":443,"secret":"EERighJJvXrFGRMCIMJdCQ","channels":["ProxyMTProto"],"ping_ms":167.3},{"server":"mt11.telehelp.one","port":443,"secret":"ee56942a3c0d461a249cb84099d3d73c716d7431312e74656c6568656c702e6f6e65","channels":["telehelp"],"ping_ms":167.7},{"server":"platform.velvetoak.work","port":8443,"secret":"eec6db43f823fbdb01d411200212dc697e706574726f766963682e7275","channels":["tgmtproxylol"],"ping_ms":167.8},{"server":"b-telega.shop","port":443,"secret":"ee9a3f90be73d8392fd072f9860a2699de622d74656c6567612e73686f70","channels":["TProxyRU"],"ping_ms":167.9},{"server":"north.hollowfern.sbs","port":8443,"secret":"eed04f9a31982ab5450ecac8e59a9d18ff786170692e6f7a6f6e2e7275","channels":["MTProxy4free"],"ping_ms":168.0},{"server":"relay.lanternmoss.top","port":8443,"secret":"ee548404cc3418dd9863d9a729f63d7256706574726f766963682e7275","channels":["tgmtproxylol"],"ping_ms":168.1},{"server":"apollo.lanternmoss.top","port":8443,"secret":"eeaa20193cf7f29eb970803d3aab41fc1d706574726f766963682e7275","channels":["tgmtproxylol"],"ping_ms":168.3},{"server":"cirrus.velvetoak.work","port":8443,"secret":"ee5758acf633824677e2a963f7f04ae39e786170692e6f7a6f6e2e7275","channels":["MTProxy4free"],"ping_ms":168.3},{"server":"falcon.lanternmoss.top","port":8443,"secret":"eeea7b3d5c3920634304212878b5ca5fb1706574726f766963682e7275","channels":["tgmtproxylol"],"ping_ms":168.5},{"server":"aurora.hollowfern.sbs","port":8443,"secret":"ee1a9f1268411f091eff4aaca46d0c7fa5786170692e6f7a6f6e2e7275","channels":["MTProxy4free"],"ping_ms":168.5},{"server":"pearl.hollowfern.sbs","port":8443,"secret":"ee5d0b88cd42aaade1797bc71e1263156b786170692e6f7a6f6e2e7275","channels":["MTProxy4free"],"ping_ms":168.6},{"server":"45.94.31.200","port":443,"secret":"EERighJJvXrFGRMCIMJdCQ","channels":["ProxyMTProto"],"ping_ms":168.6},{"server":"ultra.hollowfern.sbs","port":8443,"secret":"ee6a6910591ed57a005b8d185f07eebc4b786170692e6f7a6f6e2e7275","channels":["MTProxy4free"],"ping_ms":168.8},{"server":"fast.hollowfern.sbs","port":8443,"secret":"ee80204cdfa53efcef7022e6181af03c5a786170692e6f7a6f6e2e7275","channels":["MTProxy4free"],"ping_ms":169.0},{"server":"citrus.lanternmoss.top","port":8443,"secret":"ee3eb9ef1927ef3de06e975c6e4673a8cc786170692e6f7a6f6e2e7275","channels":["MTProxy4free"],"ping_ms":169.2},{"server":"spark.hollowfern.sbs","port":8443,"secret":"eefb5066ce25d5d2e97abe0142a2161c83786170692e6f7a6f6e2e7275","channels":["MTProxy4free"],"ping_ms":169.2},{"server":"pearl.velvetoak.work","port":8443,"secret":"eec1e326ae047ebf7d365beca5f6085199786170692e6f7a6f6e2e7275","channels":["MTProxy4free"],"ping_ms":169.6},{"server":"volt.lanternmoss.top","port":8443,"secret":"ee6d06865ef4435bea0d92bbd6a91c7fb7786170692e6f7a6f6e2e7275","channels":["MTProxy4free"],"ping_ms":169.6},{"server":"premium.speed-benz.co.uk","port":8443,"secret":"eeNEgYdJvXrFGRMCIMJdCQ","channels":["ProxyMTProto","TProxyRU"],"ping_ms":169.8},{"server":"marble.hollowfern.sbs","port":8443,"secret":"eeeb412b6cdc3b179f63eefdb41aa6a4fc706574726f766963682e7275","channels":["tgmtproxylol"],"ping_ms":170.4},{"server":"feed.telehelp.one","port":443,"secret":"eef22675c689a74cb5ae135bd0732ee614666565642e74656c6568656c702e6f6e65","channels":["telehelp"],"ping_ms":170.8},{"server":"waw.telehelp.one","port":443,"secret":"ee8a971b10267e5b9690610869ade37e7a7761772e74656c6568656c702e6f6e65","channels":["telehelp"],"ping_ms":171.0},{"server":"orca.velvetoak.work","port":8443,"secret":"ee106225a14c23ed3bb5848b3b265dceef706574726f766963682e7275","channels":["tgmtproxylol"],"ping_ms":171.4},{"server":"ion.velvetoak.work","port":8443,"secret":"ee3382afa227b91d0bc38da9bafe6f59b6706574726f766963682e7275","channels":["tgmtproxylol"],"ping_ms":174.1},{"server":"parts.kemerovo.online","port":443,"secret":"ee1111222233334444555566667777888874342e6d79726b612e6469676974616c","channels":["ProxyMTProto","TProxyRU"],"ping_ms":174.4},{"server":"65.109.106.179","port":443,"secret":"3XnnAQIAAQAH8AMDhuJMOt0","channels":["ProxyMTProto"],"ping_ms":174.8},{"server":"media.davay.click","port":443,"secret":"ee06dfdbdf271bab18c6b606484c237384796b696d612e64617661792e636c69636b","channels":["ProxyMTProto","TProxyRU"],"ping_ms":175.0},{"server":"base.telehelp.one","port":443,"secret":"ee93f7f188c13499df8870cc1b4e48b215626173652e74656c6568656c702e6f6e65","channels":["telehelp"],"ping_ms":175.1},{"server":"media.mkim.click","port":443,"secret":"ee2dfa3526fc70b7abd7a09eade6ccea1f61732e6d6b696d2e636c69636b","channels":["ProxyMTProto"],"ping_ms":175.1},{"server":"store.telehelp.one","port":443,"secret":"ee5ef1b37120768dd8440c2cd15a49fe9273746f72652e74656c6568656c702e6f6e65","channels":["telehelp"],"ping_ms":175.6},{"server":"radar.lanternmoss.top","port":8443,"secret":"ee5cac3adfa72c48ab8caa75ede101e2fe706574726f766963682e7275","channels":["tgmtproxylol"],"ping_ms":175.6},{"server":"th4.telehelp.one","port":443,"secret":"eec8e6e334c95ce7734799f9d63e0ce2b07468342e74656c6568656c702e6f6e65","channels":["telehelp"],"ping_ms":176.2},{"server":"65.109.147.39","port":443,"secret":"3XnnAQIAAQAH8AMDhuJMOt0","channels":["ProxyMTProto"],"ping_ms":176.2},{"server":"95.217.193.214","port":443,"secret":"3XnnAQIAAQAH8AMDhuJMOt0","channels":["ProxyMTProto"],"ping_ms":176.2},{"server":"matrix.velvetoak.work","port":8443,"secret":"ee22c30e652f743c72f321882000f53a97706574726f766963682e7275","channels":["tgmtproxylol"],"ping_ms":176.5},{"server":"axis.hollowfern.sbs","port":8443,"secret":"ee44c34b5d5afa236395c68bd7d0e9c72a706574726f766963682e7275","channels":["tgmtproxylol"],"ping_ms":176.6},{"server":"storm.hollowfern.sbs","port":8443,"secret":"eeff155cc20e7fff7d0c6d178b1e78f495706574726f766963682e7275","channels":["tgmtproxylol"],"ping_ms":176.6},{"server":"barsik.subaru-volga.com","port":443,"secret":"ee04daa35f7150d1d16c43f270c26831086a61726b6f2e6d79726b612e6469676974616c","channels":["ProxyMTProto","TProxyRU"],"ping_ms":177.4},{"server":"spark.velvetoak.work","port":8443,"secret":"ee5e0432a980a8a58aebaa40580866bbc1706574726f766963682e7275","channels":["tgmtproxylol"],"ping_ms":178.6},{"server":"awd.subaru-volga.com","port":443,"secret":"ee54701e1686de96a44721501a7bee9e4c6c796e657474652e6d79726b612e6469676974616c","channels":["ProxyMTProto","TProxyRU"],"ping_ms":180.2},{"server":"bogatyr.kemerovo.online","port":443,"secret":"ee111122223333848e2acc2b5f07f9e7e6626f67617479722e6b656d65726f766f2e6f6e6c696e65","channels":["ProxyMTProto","TProxyRU"],"ping_ms":183.3},{"server":"dock.telehelp.one","port":443,"secret":"ee6b3cc9d24d154f595fd2e72d93239075646f636b2e74656c6568656c702e6f6e65","channels":["telehelp"],"ping_ms":192.3},{"server":"brook.lanternmoss.top","port":8443,"secret":"eef4378810bc02930eaebd4afe006d3f95706574726f766963682e7275","channels":["tgmtproxylol"],"ping_ms":202.5},{"server":"wind.velvetoak.work","port":8443,"secret":"ee1bd9c3cfe4bd05df0ee13c3b3450389d706574726f766963682e7275","channels":["tgmtproxylol"],"ping_ms":210.9},{"server":"alo.acharbashi.info","port":4515,"secret":"eee9a4f23b1d768c04a8d7f39120ca5b6e626973636f7474692e79656b74616e65742e636f6d","channels":["ProxyFree_Ru"],"ping_ms":213.5},{"server":"ultra.velvetoak.work","port":8443,"secret":"ee1b2cbc345a253f0b987b0dcf9ea82016706574726f766963682e7275","channels":["tgmtproxylol"],"ping_ms":215.5},{"server":"service.velvetoak.work","port":8443,"secret":"eed8e276d3b1c098ed61907eba57a41b89706574726f766963682e7275","channels":["tgmtproxylol"],"ping_ms":216.2},{"server":"wind.hollowfern.sbs","port":8443,"secret":"ee0c4d4840e4ee353e90e5bbd001909d18706574726f766963682e7275","channels":["tgmtproxylol"],"ping_ms":216.3},{"server":"secure.velvetoak.work","port":8443,"secret":"eed4dc13f25dfbee7607af9911980d223f706574726f766963682e7275","channels":["tgmtproxylol"],"ping_ms":216.6},{"server":"wind.hollowfern.sbs","port":8443,"secret":"ee89190b2103f8054fb78833d24e2498b9706574726f766963682e7275","channels":["tgmtproxylol"],"ping_ms":216.7},{"server":"sync.telehelp.one","port":443,"secret":"eee61d21501b95aef43d051221cfcb8da173796e632e74656c6568656c702e6f6e65","channels":["telehelp"],"ping_ms":1212.7},{"server":"rix.telehelp.one","port":443,"secret":"ee65c74c29b98c0ad22eb0f2a7f0ac9b547269782e74656c6568656c702e6f6e65","channels":["telehelp"],"ping_ms":1212.8},{"server":"grid.telehelp.one","port":443,"secret":"ee258864f631fe76ce61affbd66d08ca25677269642e74656c6568656c702e6f6e65","channels":["telehelp"],"ping_ms":1214.8},{"server":"stack.telehelp.one","port":443,"secret":"ee8805fd1ca39b2f1c4ade997317beb5d4737461636b2e74656c6568656c702e6f6e65","channels":["telehelp"],"ping_ms":1215.0},{"server":"cloud.telehelp.one","port":443,"secret":"ee1615006c9c2af780dc5b255517bae9b5636c6f75642e74656c6568656c702e6f6e65","channels":["telehelp"],"ping_ms":1215.7},{"server":"peer.telehelp.one","port":443,"secret":"ee15a419a642557bfd9f12622f673185f1706565722e74656c6568656c702e6f6e65","channels":["telehelp"],"ping_ms":1224.4},{"server":"mt3.telehelp.one","port":443,"secret":"ee87b91f08aada2a977e7aef5cc910d4446d74332e74656c6568656c702e6f6e65","channels":["telehelp"],"ping_ms":1229.9},{"server":"extra.telehelp.top","port":443,"secret":"eeb6a93decde91e756ff56c3ce040e1ae064726976652e676f6f676c652e636f6d","channels":["telehelp"],"ping_ms":1239.6},{"server":"mt9.telehelp.one","port":443,"secret":"ee3230476429f2b2cf1b70d5e6733ffcb46d74392e74656c6568656c702e6f6e65","channels":["telehelp"],"ping_ms":1246.8},{"server":"th2.telehelp.one","port":443,"secret":"ee4ddeec15f16eb81e2d2cc9d9be9b38747468322e74656c6568656c702e6f6e65","channels":["telehelp"],"ping_ms":2206.0},{"server":"elite.telehelp.top","port":443,"secret":"eece53761a75bac14ee003070656d8304664726976652e676f6f676c652e636f6d","channels":["telehelp"],"ping_ms":2239.5},{"server":"ath.telehelp.one","port":443,"secret":"ee82570efedbea9ea64cb692d5d876fae16174682e74656c6568656c702e6f6e65","channels":["telehelp"],"ping_ms":2240.2},{"server":"fast.love-internet.xyz","port":4515,"secret":"eee9a4f23b1d768c04a8d7f39120ca5b6e626973636f7474692e79656b74616e65742e636f6d","channels":["ProxyFree_Ru"],"ping_ms":2288.7},{"server":"russia.knox-proxy.world","port":4515,"secret":"eee9a4f23b1d768c04a8d7f39120ca5b6e626973636f7474692e79656b74616e65742e636f6d","channels":["ProxyFree_Ru"],"ping_ms":2378.7}]};
+    const list = document.getElementById("proxy-list");
+    const best = document.getElementById("best-proxy");
+    const count = document.getElementById("proxy-count");
+    const statusText = document.getElementById("status-text");
+    const statusDot = document.getElementById("status-dot");
+    const updated = document.getElementById("updated");
+    function query(proxy) {
+      const params = new URLSearchParams({ server: proxy.server, port: String(proxy.port), secret: proxy.secret });
+      return params.toString();
+    }
+    function connectUrl(proxy) { return `tg://proxy?${query(proxy)}`; }
+    function setUpdatedLabel(data) {
+      updated.textContent = data.updated_at_msk ? `Последнее обновление: ${data.updated_at_msk} МСК` : "";
+    }
+
+    const installDialog = document.getElementById("install-dialog");
+    const installToast = document.getElementById("install-toast");
+    let deferredPrompt = null;
+    let toastTimer = 0;
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+    });
+    function openInstallDialog() {
+      installDialog.hidden = false;
+    }
+    function closeInstallDialog() {
+      installDialog.hidden = true;
+    }
+    function showInstallToast() {
+      installToast.hidden = false;
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        installToast.hidden = true;
+      }, 2000);
+    }
+    document.getElementById("install-button").addEventListener("click", openInstallDialog);
+    document.getElementById("install-no").addEventListener("click", closeInstallDialog);
+    installDialog.addEventListener("click", (event) => {
+      if (event.target === installDialog) closeInstallDialog();
+    });
+    document.getElementById("install-yes").addEventListener("click", async () => {
+      if (deferredPrompt) {
+        const promptEvent = deferredPrompt;
+        deferredPrompt = null;
+        closeInstallDialog();
+        try {
+          await promptEvent.prompt();
+          await promptEvent.userChoice;
+        } catch {
+          showInstallToast();
+        }
+        return;
+      }
+      closeInstallDialog();
+      showInstallToast();
+    });
+
+    function renderPage(data) {
+      DATA = data && typeof data === "object" ? data : { proxies: [] };
+      const proxies = Array.isArray(DATA.proxies) ? DATA.proxies : [];
+      count.textContent = String(proxies.length);
+      setUpdatedLabel(DATA);
+      list.replaceChildren();
+      if (proxies.length) {
+        statusText.textContent = "Рабочих прокси доступно";
+        statusDot.classList.remove("empty");
+        best.href = connectUrl(proxies[0]);
+        best.classList.remove("disabled");
+        best.removeAttribute("aria-disabled");
+        for (const [index, proxy] of proxies.entries()) {
+          const card = document.createElement("article");
+          card.className = "proxy-card";
+          const number = document.createElement("span");
+          number.className = "proxy-number";
+          number.textContent = String(index + 1);
+          const info = document.createElement("div");
+          info.className = "proxy-info";
+          const server = document.createElement("div");
+          server.className = "server";
+          server.replaceChildren(
+            document.createTextNode(String(proxy.server)),
+            document.createElement("wbr"),
+            document.createTextNode(`:${proxy.port}`)
+          );
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          meta.textContent = `${proxy.ping_ms} мс${proxy.channels?.length ? ` · ${proxy.channels.join(", ")}` : ""}`;
+          info.append(server, meta);
+          const details = document.createElement("div");
+          details.className = "proxy-details";
+          details.append(number, info);
+          const actions = document.createElement("div");
+          actions.className = "actions";
+          const connect = document.createElement("a");
+          connect.className = "button connect";
+          connect.href = connectUrl(proxy);
+          connect.textContent = "Подключить";
+          actions.append(connect);
+          card.append(details, actions);
+          list.append(card);
+        }
+      } else {
+        statusText.textContent = "Пока нет доступных прокси";
+        statusDot.classList.add("empty");
+        best.href = "#";
+        best.classList.add("disabled");
+        best.setAttribute("aria-disabled", "true");
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Прокси временно недоступны. Список обновится автоматически после следующей проверки.";
+        list.append(empty);
+      }
+    }
+
+    function isFresherOrLarger(fresh, current) {
+      const freshList = Array.isArray(fresh?.proxies) ? fresh.proxies : [];
+      const currentList = Array.isArray(current?.proxies) ? current.proxies : [];
+      const freshTime = Date.parse(fresh?.updated_at);
+      const currentTime = Date.parse(current?.updated_at);
+      if (Number.isFinite(freshTime) && (!Number.isFinite(currentTime) || freshTime > currentTime)) return true;
+      return freshList.length > currentList.length;
+    }
+
+    async function refreshFromNetwork() {
+      try {
+        const response = await fetch(`./proxies.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) return;
+        const fresh = await response.json();
+        if (isFresherOrLarger(fresh, DATA)) renderPage(fresh);
+      } catch {
+        /* keep the embedded list if the network copy is unavailable */
+      }
+    }
+
+    renderPage(DATA);
+    refreshFromNetwork();
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>
