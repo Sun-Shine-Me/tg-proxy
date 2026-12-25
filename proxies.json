@@ -1,8 +1,17 @@
 {
-  "updated_at": "2026-12-25T05:15:59+00:00",
-  "updated_at_msk": "25.12.2026 08:15",
+  "updated_at": "2026-12-25T18:32:05+00:00",
+  "updated_at_msk": "25.12.2026 21:32",
   "count": 100,
   "proxies": [
+    {
+      "server": "vseti.cfd",
+      "port": 443,
+      "secret": "ee477ff2073ee3ff9f8e40b7719a21dfb076736574692e636664",
+      "channels": [
+        "TProxyRU"
+      ],
+      "ping_ms": 79.0
+    },
     {
       "server": "62.60.223.125",
       "port": 8443,
@@ -11,117 +20,16 @@
         "ProxyMTProto",
         "TProxyRU"
       ],
-      "ping_ms": 105.4
+      "ping_ms": 87.5
     },
     {
-      "server": "62.60.223.105",
+      "server": "85.133.196.80",
       "port": 8443,
-      "secret": "EERighJJvXrFGRMCIMJdCQ",
-      "channels": [
-        "ProxyMTProto",
-        "TProxyRU"
-      ],
-      "ping_ms": 107.5
-    },
-    {
-      "server": "85.133.219.17",
-      "port": 8443,
-      "secret": "EERighJJvXrFGRMCIMJdCQ",
-      "channels": [
-        "ProxyMTProto"
-      ],
-      "ping_ms": 108.0
-    },
-    {
-      "server": "85.133.196.105",
-      "port": 8443,
-      "secret": "EERighJJvXrFGRMCIMJdCQ",
-      "channels": [
-        "ProxyMTProto",
-        "TProxyRU"
-      ],
-      "ping_ms": 109.1
-    },
-    {
-      "server": "85.133.219.47",
-      "port": 8443,
-      "secret": "EERighJJvXrFGRMCIMJdCQ",
-      "channels": [
-        "ProxyMTProto"
-      ],
-      "ping_ms": 109.8
-    },
-    {
-      "server": "62.60.223.10",
-      "port": 8080,
       "secret": "EERighJJvXrFGRMCIMJdCQ",
       "channels": [
         "TProxyRU"
       ],
-      "ping_ms": 110.6
-    },
-    {
-      "server": "85.133.219.18",
-      "port": 8443,
-      "secret": "EERighJJvXrFGRMCIMJdCQ",
-      "channels": [
-        "ProxyMTProto"
-      ],
-      "ping_ms": 111.6
-    },
-    {
-      "server": "62.60.223.65",
-      "port": 8080,
-      "secret": "EERighJJvXrFGRMCIMJdCQ",
-      "channels": [
-        "TProxyRU"
-      ],
-      "ping_ms": 112.7
-    },
-    {
-      "server": "85.133.196.85",
-      "port": 8443,
-      "secret": "EERighJJvXrFGRMCIMJdCQ",
-      "channels": [
-        "ProxyMTProto"
-      ],
-      "ping_ms": 113.8
-    },
-    {
-      "server": "62.60.223.50",
-      "port": 8080,
-      "secret": "EERighJJvXrFGRMCIMJdCQ",
-      "channels": [
-        "TProxyRU"
-      ],
-      "ping_ms": 114.4
-    },
-    {
-      "server": "62.60.223.45",
-      "port": 8080,
-      "secret": "EERighJJvXrFGRMCIMJdCQ",
-      "channels": [
-        "TProxyRU"
-      ],
-      "ping_ms": 115.0
-    },
-    {
-      "server": "45.94.31.200",
-      "port": 443,
-      "secret": "EERighJJvXrFGRMCIMJdCQ",
-      "channels": [
-        "ProxyMTProto"
-      ],
-      "ping_ms": 115.1
-    },
-    {
-      "server": "85.133.219.41",
-      "port": 8443,
-      "secret": "EERighJJvXrFGRMCIMJdCQ",
-      "channels": [
-        "ProxyMTProto"
-      ],
-      "ping_ms": 115.8
+      "ping_ms": 88.2
     },
     {
       "server": "94.183.203.127",
@@ -131,25 +39,7 @@
         "ProxyMTProto",
         "TProxyRU"
       ],
-      "ping_ms": 116.1
-    },
-    {
-      "server": "85.133.219.38",
-      "port": 8443,
-      "secret": "EERighJJvXrFGRMCIMJdCQ",
-      "channels": [
-        "ProxyMTProto"
-      ],
-      "ping_ms": 116.2
-    },
-    {
-      "server": "62.60.223.70",
-      "port": 8080,
-      "secret": "EERighJJvXrFGRMCIMJdCQ",
-      "channels": [
-        "TProxyRU"
-      ],
-      "ping_ms": 116.3
+      "ping_ms": 89.3
     },
     {
       "server": "85.133.196.125",
@@ -159,61 +49,7 @@
         "ProxyMTProto",
         "TProxyRU"
       ],
-      "ping_ms": 116.3
-    },
-    {
-      "server": "62.60.223.15",
-      "port": 8080,
-      "secret": "EERighJJvXrFGRMCIMJdCQ",
-      "channels": [
-        "TProxyRU"
-      ],
-      "ping_ms": 118.8
-    },
-    {
-      "server": "62.60.223.60",
-      "port": 8080,
-      "secret": "EERighJJvXrFGRMCIMJdCQ",
-      "channels": [
-        "TProxyRU"
-      ],
-      "ping_ms": 119.8
-    },
-    {
-      "server": "breeze.hollowfern.sbs",
-      "port": 8443,
-      "secret": "eec8389694d246768d36f8d73b0820c80d706574726f766963682e7275",
-      "channels": [
-        "tgmtproxylol"
-      ],
-      "ping_ms": 120.0
-    },
-    {
-      "server": "pulse.lanternmoss.top",
-      "port": 8443,
-      "secret": "eecc02365b22573d3092a1af54fa5c76ba706574726f766963682e7275",
-      "channels": [
-        "tgmtproxylol"
-      ],
-      "ping_ms": 122.1
-    },
-    {
-      "server": "galaxy.lanternmoss.top",
-      "port": 8443,
-      "secret": "eef62f00ea46880a1c7bb954e81f6c419a706574726f766963682e7275",
-      "channels": [
-        "tgmtproxylol"
-      ],
-      "ping_ms": 122.8
-    },
-    {
-      "server": "meadow.velvetoak.work",
-      "port": 8443,
-      "secret": "ee1237d7cf2d6a269469e3d9efdb771e39706574726f766963682e7275",
-      "channels": [
-        "tgmtproxylol"
-      ],
-      "ping_ms": 123.6
+      "ping_ms": 89.6
     },
     {
       "server": "85.133.196.75",
@@ -222,88 +58,88 @@
       "channels": [
         "TProxyRU"
       ],
-      "ping_ms": 124.4
+      "ping_ms": 90.1
     },
     {
-      "server": "clover.lanternmoss.top",
+      "server": "85.133.219.18",
       "port": 8443,
-      "secret": "ee58851f6640315bea58279e83ed6ca84c706574726f766963682e7275",
+      "secret": "EERighJJvXrFGRMCIMJdCQ",
       "channels": [
-        "tgmtproxylol"
+        "ProxyMTProto"
       ],
-      "ping_ms": 124.7
+      "ping_ms": 90.6
     },
     {
-      "server": "85.133.196.80",
+      "server": "85.133.219.38",
       "port": 8443,
+      "secret": "EERighJJvXrFGRMCIMJdCQ",
+      "channels": [
+        "ProxyMTProto"
+      ],
+      "ping_ms": 90.7
+    },
+    {
+      "server": "2.28.74.20",
+      "port": 443,
+      "secret": "eeNEgYdJvXrFGRMCIMJdCQ",
+      "channels": [
+        "ProxyMTProto"
+      ],
+      "ping_ms": 91.1
+    },
+    {
+      "server": "62.60.223.65",
+      "port": 8080,
       "secret": "EERighJJvXrFGRMCIMJdCQ",
       "channels": [
         "TProxyRU"
       ],
-      "ping_ms": 124.8
+      "ping_ms": 92.0
     },
     {
-      "server": "144.31.148.11",
-      "port": 443,
-      "secret": "db047914d9f76a203ca9e2d3d78edd03",
+      "server": "62.60.223.70",
+      "port": 8080,
+      "secret": "EERighJJvXrFGRMCIMJdCQ",
       "channels": [
         "TProxyRU"
       ],
-      "ping_ms": 125.3
+      "ping_ms": 92.2
     },
     {
-      "server": "nebula.velvetoak.work",
-      "port": 8443,
-      "secret": "eeade510f807837248c60a1f592584fef3706574726f766963682e7275",
-      "channels": [
-        "tgmtproxylol"
-      ],
-      "ping_ms": 125.5
-    },
-    {
-      "server": "45.94.31.240",
+      "server": "45.94.31.200",
       "port": 443,
       "secret": "EERighJJvXrFGRMCIMJdCQ",
       "channels": [
         "ProxyMTProto"
       ],
-      "ping_ms": 126.2
+      "ping_ms": 92.2
     },
     {
-      "server": "62.60.223.80",
+      "server": "178.105.221.129",
       "port": 8443,
+      "secret": "104462821249bd7ac519130220c25d09",
+      "channels": [
+        "ProxyMTProto"
+      ],
+      "ping_ms": 92.4
+    },
+    {
+      "server": "178.105.218.155",
+      "port": 8443,
+      "secret": "104462821249bd7ac519130220c25d09",
+      "channels": [
+        "ProxyMTProto"
+      ],
+      "ping_ms": 92.6
+    },
+    {
+      "server": "62.60.223.40",
+      "port": 8080,
       "secret": "EERighJJvXrFGRMCIMJdCQ",
       "channels": [
         "ProxyMTProto"
       ],
-      "ping_ms": 126.2
-    },
-    {
-      "server": "dune.velvetoak.work",
-      "port": 8443,
-      "secret": "eeab3ec73621d6896336fc0b48b41860ec706574726f766963682e7275",
-      "channels": [
-        "tgmtproxylol"
-      ],
-      "ping_ms": 127.3
-    },
-    {
-      "server": "168.119.142.46",
-      "port": 443,
-      "secret": "3XnnAQIAAQAH8AMDhuJMOt0",
-      "channels": [
-        "ProxyMTProto"
-      ],
-      "ping_ms": 127.6
-    },
-    {
-      "server": "stable.velvetoak.work",
-      "port": 8443,
-      "secret": "ee565b72dc9e3aa1acad6678adbf4160e5706574726f766963682e7275",
-      "channels": [
-        "tgmtproxylol"
-      ],
-      "ping_ms": 127.9
+      "ping_ms": 92.8
     },
     {
       "server": "91.107.180.53",
@@ -312,7 +148,16 @@
       "channels": [
         "ProxyMTProto"
       ],
-      "ping_ms": 128.7
+      "ping_ms": 92.8
+    },
+    {
+      "server": "168.119.142.46",
+      "port": 443,
+      "secret": "3XnnAQIAAQAH8AMDhuJMOt0",
+      "channels": [
+        "ProxyMTProto"
+      ],
+      "ping_ms": 93.6
     },
     {
       "server": "62.60.223.55",
@@ -321,115 +166,43 @@
       "channels": [
         "TProxyRU"
       ],
-      "ping_ms": 128.7
+      "ping_ms": 93.7
     },
     {
-      "server": "marble.lanternmoss.top",
+      "server": "85.133.219.47",
       "port": 8443,
-      "secret": "eeea171aa9a43c0fbe6fc7d5db0492ba9b706574726f766963682e7275",
+      "secret": "EERighJJvXrFGRMCIMJdCQ",
       "channels": [
-        "tgmtproxylol"
+        "ProxyMTProto"
       ],
-      "ping_ms": 129.7
+      "ping_ms": 93.9
     },
     {
-      "server": "ridge.lanternmoss.top",
+      "server": "85.133.219.41",
       "port": 8443,
-      "secret": "eee37af4bb1ebb89b83a63d71f6269555c706574726f766963682e7275",
+      "secret": "EERighJJvXrFGRMCIMJdCQ",
       "channels": [
-        "tgmtproxylol"
+        "ProxyMTProto"
       ],
-      "ping_ms": 130.1
+      "ping_ms": 94.2
     },
     {
-      "server": "iris.velvetoak.work",
-      "port": 8443,
-      "secret": "ee061d679899db3826a766f508ce5a0f2b706574726f766963682e7275",
+      "server": "62.60.223.60",
+      "port": 8080,
+      "secret": "EERighJJvXrFGRMCIMJdCQ",
       "channels": [
-        "tgmtproxylol"
+        "TProxyRU"
       ],
-      "ping_ms": 130.6
+      "ping_ms": 95.9
     },
     {
-      "server": "gateway.velvetoak.work",
+      "server": "85.133.219.37",
       "port": 8443,
-      "secret": "eeb4d2b249fef3ccb912dcdae08b50f4a6706574726f766963682e7275",
+      "secret": "EERighJJvXrFGRMCIMJdCQ",
       "channels": [
-        "tgmtproxylol"
+        "ProxyMTProto"
       ],
-      "ping_ms": 131.0
-    },
-    {
-      "server": "tide.velvetoak.work",
-      "port": 8443,
-      "secret": "eebf33c4d79330b2f6387ddf2fb1212e3e706574726f766963682e7275",
-      "channels": [
-        "tgmtproxylol"
-      ],
-      "ping_ms": 132.3
-    },
-    {
-      "server": "fast.hollowfern.sbs",
-      "port": 8443,
-      "secret": "ee9de2deee6512603cfa3a41ef46c0e97f706574726f766963682e7275",
-      "channels": [
-        "tgmtproxylol"
-      ],
-      "ping_ms": 132.8
-    },
-    {
-      "server": "vector3.velvetoak.work",
-      "port": 8443,
-      "secret": "eee2e4aa087800d8ad12ebf6dfeb4cc971706574726f766963682e7275",
-      "channels": [
-        "tgmtproxylol"
-      ],
-      "ping_ms": 132.9
-    },
-    {
-      "server": "two.lanternmoss.top",
-      "port": 8443,
-      "secret": "ee4ab1587a2543bc660112121f6ffe2b45706574726f766963682e7275",
-      "channels": [
-        "tgmtproxylol"
-      ],
-      "ping_ms": 134.5
-    },
-    {
-      "server": "summit.hollowfern.sbs",
-      "port": 8443,
-      "secret": "ee8cf7910aa3d3c60a8ab50b1ed3f80052786170692e6f7a6f6e2e7275",
-      "channels": [
-        "MTProxy4free"
-      ],
-      "ping_ms": 134.6
-    },
-    {
-      "server": "anchor.velvetoak.work",
-      "port": 8443,
-      "secret": "ee28887325f2bb86770fa7caa8eb94c272706574726f766963682e7275",
-      "channels": [
-        "tgmtproxylol"
-      ],
-      "ping_ms": 135.4
-    },
-    {
-      "server": "onyx.hollowfern.sbs",
-      "port": 8443,
-      "secret": "eedb032c82e06131572d38ccd7c0fd7efe706574726f766963682e7275",
-      "channels": [
-        "tgmtproxylol"
-      ],
-      "ping_ms": 135.8
-    },
-    {
-      "server": "brook.lanternmoss.top",
-      "port": 8443,
-      "secret": "eef4378810bc02930eaebd4afe006d3f95706574726f766963682e7275",
-      "channels": [
-        "tgmtproxylol"
-      ],
-      "ping_ms": 136.0
+      "ping_ms": 96.5
     },
     {
       "server": "91.107.140.144",
@@ -438,143 +211,244 @@
       "channels": [
         "ProxyMTProto"
       ],
-      "ping_ms": 136.6
+      "ping_ms": 97.0
     },
     {
-      "server": "fast.hollowfern.sbs",
+      "server": "62.60.223.10",
+      "port": 8080,
+      "secret": "EERighJJvXrFGRMCIMJdCQ",
+      "channels": [
+        "TProxyRU"
+      ],
+      "ping_ms": 98.1
+    },
+    {
+      "server": "62.60.223.80",
       "port": 8443,
-      "secret": "ee80204cdfa53efcef7022e6181af03c5a786170692e6f7a6f6e2e7275",
-      "channels": [
-        "MTProxy4free"
-      ],
-      "ping_ms": 137.4
-    },
-    {
-      "server": "willow.hollowfern.sbs",
-      "port": 8443,
-      "secret": "eec8389694d246768d36f8d73b0820c80d786170692e6f7a6f6e2e7275",
-      "channels": [
-        "MTProxy4free"
-      ],
-      "ping_ms": 138.2
-    },
-    {
-      "server": "kvas.kemerovo.online",
-      "port": 8443,
-      "secret": "ee888877776666555544443333222211117474322e6d79726b612e6469676974616c",
-      "channels": [
-        "ProxyMTProto"
-      ],
-      "ping_ms": 138.2
-    },
-    {
-      "server": "lis.telehelp.one",
-      "port": 443,
-      "secret": "ee2777144f185d92456f9eed587f52a9366c69732e74656c6568656c702e6f6e65",
-      "channels": [
-        "telehelp"
-      ],
-      "ping_ms": 138.3
-    },
-    {
-      "server": "six.velvetoak.work",
-      "port": 8443,
-      "secret": "eee456f08b5c3535bf9d25396ba2935dad786170692e6f7a6f6e2e7275",
-      "channels": [
-        "MTProxy4free"
-      ],
-      "ping_ms": 139.1
-    },
-    {
-      "server": "parts.kemerovo.online",
-      "port": 443,
-      "secret": "ee1111222233334444555566667777888874342e6d79726b612e6469676974616c",
+      "secret": "EERighJJvXrFGRMCIMJdCQ",
       "channels": [
         "ProxyMTProto",
         "TProxyRU"
       ],
-      "ping_ms": 139.3
+      "ping_ms": 100.5
     },
     {
-      "server": "cirrus.velvetoak.work",
+      "server": "62.60.223.15",
+      "port": 8080,
+      "secret": "EERighJJvXrFGRMCIMJdCQ",
+      "channels": [
+        "TProxyRU"
+      ],
+      "ping_ms": 101.2
+    },
+    {
+      "server": "62.60.223.105",
       "port": 8443,
-      "secret": "ee5758acf633824677e2a963f7f04ae39e786170692e6f7a6f6e2e7275",
+      "secret": "EERighJJvXrFGRMCIMJdCQ",
       "channels": [
-        "MTProxy4free"
+        "ProxyMTProto",
+        "TProxyRU"
       ],
-      "ping_ms": 139.6
+      "ping_ms": 102.8
     },
     {
-      "server": "frost.velvetoak.work",
+      "server": "85.133.196.105",
       "port": 8443,
-      "secret": "ee986f94ffc0b2020b174ab3010cac153c786170692e6f7a6f6e2e7275",
+      "secret": "EERighJJvXrFGRMCIMJdCQ",
       "channels": [
-        "MTProxy4free"
+        "ProxyMTProto",
+        "TProxyRU"
       ],
-      "ping_ms": 140.7
+      "ping_ms": 104.6
     },
     {
-      "server": "95.217.193.214",
-      "port": 443,
-      "secret": "3XnnAQIAAQAH8AMDhuJMOt0",
-      "channels": [
-        "ProxyMTProto"
-      ],
-      "ping_ms": 141.6
-    },
-    {
-      "server": "north.velvetoak.work",
+      "server": "wolf.hollowfern.sbs",
       "port": 8443,
-      "secret": "ee21cbccedcbe07c2f31bdd79f019d2310786170692e6f7a6f6e2e7275",
+      "secret": "eece48f48dea0f08a511ab638e9127d272706574726f766963682e7275",
       "channels": [
-        "MTProxy4free"
+        "tgmtproxylol"
       ],
-      "ping_ms": 141.9
+      "ping_ms": 105.3
     },
     {
-      "server": "65.109.147.39",
-      "port": 443,
-      "secret": "3XnnAQIAAQAH8AMDhuJMOt0",
+      "server": "galaxy.lanternmoss.top",
+      "port": 8443,
+      "secret": "eef62f00ea46880a1c7bb954e81f6c419a706574726f766963682e7275",
+      "channels": [
+        "tgmtproxylol"
+      ],
+      "ping_ms": 106.2
+    },
+    {
+      "server": "tundra.hollowfern.sbs",
+      "port": 8443,
+      "secret": "ee5820bd2d5af68e2e8f135ee8b64b28ec706574726f766963682e7275",
+      "channels": [
+        "tgmtproxylol"
+      ],
+      "ping_ms": 106.2
+    },
+    {
+      "server": "dune.velvetoak.work",
+      "port": 8443,
+      "secret": "eeab3ec73621d6896336fc0b48b41860ec706574726f766963682e7275",
+      "channels": [
+        "tgmtproxylol"
+      ],
+      "ping_ms": 106.7
+    },
+    {
+      "server": "anchor.velvetoak.work",
+      "port": 8443,
+      "secret": "ee28887325f2bb86770fa7caa8eb94c272706574726f766963682e7275",
+      "channels": [
+        "tgmtproxylol"
+      ],
+      "ping_ms": 107.0
+    },
+    {
+      "server": "live.lanternmoss.top",
+      "port": 8443,
+      "secret": "ee414ab4ecc3b3ca728f2906bee91a7b25706574726f766963682e7275",
+      "channels": [
+        "tgmtproxylol"
+      ],
+      "ping_ms": 107.4
+    },
+    {
+      "server": "crest.hollowfern.sbs",
+      "port": 8443,
+      "secret": "eea1e0d41efb1f7ca0b9239c47fd2b2fb3706574726f766963682e7275",
+      "channels": [
+        "tgmtproxylol"
+      ],
+      "ping_ms": 107.5
+    },
+    {
+      "server": "onyx.lanternmoss.top",
+      "port": 8443,
+      "secret": "ee7b88770ceb78552af727c65eaa0a19eb706574726f766963682e7275",
+      "channels": [
+        "tgmtproxylol"
+      ],
+      "ping_ms": 107.6
+    },
+    {
+      "server": "marble.lanternmoss.top",
+      "port": 8443,
+      "secret": "eeea171aa9a43c0fbe6fc7d5db0492ba9b706574726f766963682e7275",
+      "channels": [
+        "tgmtproxylol"
+      ],
+      "ping_ms": 108.3
+    },
+    {
+      "server": "frost.hollowfern.sbs",
+      "port": 8443,
+      "secret": "ee1240edc9b6d8d2fdc74ba265b1a3572b706574726f766963682e7275",
+      "channels": [
+        "tgmtproxylol"
+      ],
+      "ping_ms": 108.5
+    },
+    {
+      "server": "entry.velvetoak.work",
+      "port": 8443,
+      "secret": "ee2b5e1c985e4760a53327360a61b72cf3706574726f766963682e7275",
+      "channels": [
+        "tgmtproxylol"
+      ],
+      "ping_ms": 108.8
+    },
+    {
+      "server": "orbit2.lanternmoss.top",
+      "port": 8443,
+      "secret": "ee6027224a01123f55b18c634fb46e3a2e706574726f766963682e7275",
+      "channels": [
+        "tgmtproxylol"
+      ],
+      "ping_ms": 109.4
+    },
+    {
+      "server": "62.60.223.45",
+      "port": 8080,
+      "secret": "EERighJJvXrFGRMCIMJdCQ",
+      "channels": [
+        "TProxyRU"
+      ],
+      "ping_ms": 109.6
+    },
+    {
+      "server": "178.105.210.70",
+      "port": 8443,
+      "secret": "104462821249bd7ac519130220c25d09",
       "channels": [
         "ProxyMTProto"
       ],
-      "ping_ms": 141.9
+      "ping_ms": 110.2
     },
     {
-      "server": "sync.telehelp.one",
-      "port": 443,
-      "secret": "eee61d21501b95aef43d051221cfcb8da173796e632e74656c6568656c702e6f6e65",
+      "server": "spark.hollowfern.sbs",
+      "port": 8443,
+      "secret": "ee133b6403cdfe6f1fbc309e704c14f2fc706574726f766963682e7275",
       "channels": [
-        "telehelp"
+        "tgmtproxylol"
       ],
-      "ping_ms": 142.0
+      "ping_ms": 110.6
     },
     {
-      "server": "dub.telehelp.one",
-      "port": 443,
-      "secret": "eea0afbf89dbef1b3b07e4b86ac0ee01c66475622e74656c6568656c702e6f6e65",
+      "server": "nebula.hollowfern.sbs",
+      "port": 8443,
+      "secret": "ee3273480819998ba362f57567c6e689fe706574726f766963682e7275",
       "channels": [
-        "telehelp"
+        "tgmtproxylol"
       ],
-      "ping_ms": 142.1
+      "ping_ms": 111.6
     },
     {
-      "server": "135.181.74.183",
-      "port": 443,
-      "secret": "3XnnAQIAAQAH8AMDhuJMOt0",
+      "server": "cipher.lanternmoss.top",
+      "port": 8443,
+      "secret": "ee6d03242b354ea859ad6ad97a0771d2bc706574726f766963682e7275",
       "channels": [
-        "ProxyMTProto"
+        "tgmtproxylol"
       ],
-      "ping_ms": 142.1
+      "ping_ms": 111.9
     },
     {
-      "server": "65.109.106.179",
+      "server": "vseti.lol",
       "port": 443,
-      "secret": "3XnnAQIAAQAH8AMDhuJMOt0",
+      "secret": "ee2a2fde6145109dee685fb20442f2012376736574692e6c6f6c",
       "channels": [
-        "ProxyMTProto"
+        "TProxyRU"
       ],
-      "ping_ms": 142.2
+      "ping_ms": 112.6
+    },
+    {
+      "server": "drift.lanternmoss.top",
+      "port": 8443,
+      "secret": "ee58eea2e9626dda2c236cb4c85308a1ca706574726f766963682e7275",
+      "channels": [
+        "tgmtproxylol"
+      ],
+      "ping_ms": 115.5
+    },
+    {
+      "server": "cloud.velvetoak.work",
+      "port": 8443,
+      "secret": "eeb530ba1f161aeaa464fcadfea432b7f9706574726f766963682e7275",
+      "channels": [
+        "tgmtproxylol"
+      ],
+      "ping_ms": 115.6
+    },
+    {
+      "server": "secure.velvetoak.work",
+      "port": 8443,
+      "secret": "eed4dc13f25dfbee7607af9911980d223f706574726f766963682e7275",
+      "channels": [
+        "tgmtproxylol"
+      ],
+      "ping_ms": 116.8
     },
     {
       "server": "65.21.227.200",
@@ -583,43 +457,108 @@
       "channels": [
         "ProxyMTProto"
       ],
-      "ping_ms": 142.3
+      "ping_ms": 117.2
     },
     {
-      "server": "delta.hollowfern.sbs",
+      "server": "pulse.lanternmoss.top",
       "port": 8443,
-      "secret": "ee33e69fd218748e738b564b82cabecf47786170692e6f7a6f6e2e7275",
+      "secret": "eecc02365b22573d3092a1af54fa5c76ba706574726f766963682e7275",
+      "channels": [
+        "tgmtproxylol"
+      ],
+      "ping_ms": 117.6
+    },
+    {
+      "server": "stable.velvetoak.work",
+      "port": 8443,
+      "secret": "eeb4d2b249fef3ccb912dcdae08b50f4a6786170692e6f7a6f6e2e7275",
       "channels": [
         "MTProxy4free"
       ],
-      "ping_ms": 142.7
+      "ping_ms": 118.0
     },
     {
-      "server": "noble.velvetoak.work",
+      "server": "45.94.31.240",
+      "port": 443,
+      "secret": "EERighJJvXrFGRMCIMJdCQ",
+      "channels": [
+        "ProxyMTProto"
+      ],
+      "ping_ms": 119.3
+    },
+    {
+      "server": "bogatyr.kemerovo.online",
+      "port": 443,
+      "secret": "ee111122223333848e2acc2b5f07f9e7e6626f67617479722e6b656d65726f766f2e6f6e6c696e65",
+      "channels": [
+        "ProxyMTProto",
+        "TProxyRU"
+      ],
+      "ping_ms": 119.6
+    },
+    {
+      "server": "reef.lanternmoss.top",
       "port": 8443,
-      "secret": "ee44c34b5d5afa236395c68bd7d0e9c72a786170692e6f7a6f6e2e7275",
+      "secret": "ee686981eaa264e2a1a15399fcad8c7ac6786170692e6f7a6f6e2e7275",
       "channels": [
         "MTProxy4free"
       ],
-      "ping_ms": 143.0
+      "ping_ms": 121.1
     },
     {
-      "server": "rain.lanternmoss.top",
+      "server": "barsik.subaru-volga.com",
+      "port": 443,
+      "secret": "ee04daa35f7150d1d16c43f270c26831086a61726b6f2e6d79726b612e6469676974616c",
+      "channels": [
+        "ProxyMTProto",
+        "TProxyRU"
+      ],
+      "ping_ms": 121.7
+    },
+    {
+      "server": "65.21.227.204",
+      "port": 443,
+      "secret": "3XnnAQIAAQAH8AMDhuJMOt0",
+      "channels": [
+        "ProxyMTProto"
+      ],
+      "ping_ms": 122.2
+    },
+    {
+      "server": "sonic.velvetoak.work",
       "port": 8443,
-      "secret": "eed445782cb1e82ad1cf49a53db0ec0ced786170692e6f7a6f6e2e7275",
+      "secret": "eeedf0adb74c75c3ff6309566b8a0840d5786170692e6f7a6f6e2e7275",
       "channels": [
         "MTProxy4free"
       ],
-      "ping_ms": 144.1
+      "ping_ms": 122.8
     },
     {
-      "server": "orbit3.velvetoak.work",
+      "server": "sync.telehelp.one",
+      "port": 443,
+      "secret": "eee61d21501b95aef43d051221cfcb8da173796e632e74656c6568656c702e6f6e65",
+      "channels": [
+        "telehelp"
+      ],
+      "ping_ms": 123.2
+    },
+    {
+      "server": "rix.telehelp.one",
+      "port": 443,
+      "secret": "ee65c74c29b98c0ad22eb0f2a7f0ac9b547269782e74656c6568656c702e6f6e65",
+      "channels": [
+        "telehelp"
+      ],
+      "ping_ms": 123.6
+    },
+    {
+      "server": "wolf.lanternmoss.top",
       "port": 8443,
-      "secret": "ee91efb389cec6b241b0f4483d78dfac32786170692e6f7a6f6e2e7275",
+      "secret": "ee82ab9cc12f992a8b47a485e104740f01786170692e6f7a6f6e2e7275",
       "channels": [
         "MTProxy4free"
       ],
-      "ping_ms": 145.1
+      "ping_ms": 124.0
     },
     {
       "server": "iris.velvetoak.work",
@@ -628,216 +567,34 @@
       "channels": [
         "MTProxy4free"
       ],
-      "ping_ms": 145.2
+      "ping_ms": 124.3
     },
     {
-      "server": "jade.valencaroast.com",
+      "server": "willow.hollowfern.sbs",
       "port": 8443,
-      "secret": "eeb5bd36cb7abe6524248679a648c2fdbc6a6164652e76616c656e6361726f6173742e636f6d",
-      "channels": [
-        "TProxyRU"
-      ],
-      "ping_ms": 146.4
-    },
-    {
-      "server": "galaxy.lanternmoss.top",
-      "port": 8443,
-      "secret": "eec9c989278d176f70db8673f4523df5f9786170692e6f7a6f6e2e7275",
+      "secret": "eec8389694d246768d36f8d73b0820c80d786170692e6f7a6f6e2e7275",
       "channels": [
         "MTProxy4free"
       ],
-      "ping_ms": 147.1
+      "ping_ms": 124.4
     },
     {
-      "server": "b-telega.shop",
-      "port": 443,
-      "secret": "ee9a3f90be73d8392fd072f9860a2699de622d74656c6567612e73686f70",
+      "server": "spark.hollowfern.sbs",
+      "port": 8443,
+      "secret": "eefb5066ce25d5d2e97abe0142a2161c83786170692e6f7a6f6e2e7275",
       "channels": [
-        "TProxyRU"
+        "MTProxy4free"
       ],
-      "ping_ms": 147.9
+      "ping_ms": 124.7
     },
     {
-      "server": "media.davay.click",
-      "port": 443,
-      "secret": "ee06dfdbdf271bab18c6b606484c237384796b696d612e64617661792e636c69636b",
-      "channels": [
-        "ProxyMTProto",
-        "TProxyRU"
-      ],
-      "ping_ms": 149.1
-    },
-    {
-      "server": "media.rabotaet.online",
-      "port": 443,
-      "secret": "ee12e7e5f961f258b04af168a1cba6318a6b696d612e7261626f746165742e6f6e6c696e65",
-      "channels": [
-        "ProxyMTProto",
-        "TProxyRU"
-      ],
-      "ping_ms": 150.3
-    },
-    {
-      "server": "th2.telehelp.one",
-      "port": 443,
-      "secret": "ee4ddeec15f16eb81e2d2cc9d9be9b38747468322e74656c6568656c702e6f6e65",
-      "channels": [
-        "telehelp"
-      ],
-      "ping_ms": 150.5
-    },
-    {
-      "server": "dock.telehelp.one",
-      "port": 443,
-      "secret": "ee6b3cc9d24d154f595fd2e72d93239075646f636b2e74656c6568656c702e6f6e65",
-      "channels": [
-        "telehelp"
-      ],
-      "ping_ms": 150.9
-    },
-    {
-      "server": "premium.speed-benz.co.uk",
+      "server": "exiscos.co.uk",
       "port": 8443,
       "secret": "eeNEgYdJvXrFGRMCIMJdCQ",
       "channels": [
         "TProxyRU"
       ],
-      "ping_ms": 152.1
-    },
-    {
-      "server": "polar.velvetoak.work",
-      "port": 8443,
-      "secret": "eeb4fe99b5127121c0f7edeee4dc9e9fa1786170692e6f7a6f6e2e7275",
-      "channels": [
-        "MTProxy4free"
-      ],
-      "ping_ms": 157.3
-    },
-    {
-      "server": "mt5.telehelp.one",
-      "port": 443,
-      "secret": "eecdd44ace463aa631c24cfdd953e7c5c36d74352e74656c6568656c702e6f6e65",
-      "channels": [
-        "telehelp"
-      ],
-      "ping_ms": 158.9
-    },
-    {
-      "server": "grid.telehelp.one",
-      "port": 443,
-      "secret": "ee258864f631fe76ce61affbd66d08ca25677269642e74656c6568656c702e6f6e65",
-      "channels": [
-        "telehelp"
-      ],
-      "ping_ms": 164.7
-    },
-    {
-      "server": "ath.telehelp.one",
-      "port": 443,
-      "secret": "ee82570efedbea9ea64cb692d5d876fae16174682e74656c6568656c702e6f6e65",
-      "channels": [
-        "telehelp"
-      ],
-      "ping_ms": 164.9
-    },
-    {
-      "server": "vector3.velvetoak.work",
-      "port": 8443,
-      "secret": "ee2f8ade71ac0a5eba95c09479016240c3786170692e6f7a6f6e2e7275",
-      "channels": [
-        "MTProxy4free"
-      ],
-      "ping_ms": 168.5
-    },
-    {
-      "server": "matrix.velvetoak.work",
-      "port": 8443,
-      "secret": "ee858611436040fb0c3d0e6be88711d8c5786170692e6f7a6f6e2e7275",
-      "channels": [
-        "MTProxy4free"
-      ],
-      "ping_ms": 169.3
-    },
-    {
-      "server": "echo.hollowfern.sbs",
-      "port": 8443,
-      "secret": "ee73e56b068d27154cd84a63012129e8bf786170692e6f7a6f6e2e7275",
-      "channels": [
-        "MTProxy4free"
-      ],
-      "ping_ms": 169.9
-    },
-    {
-      "server": "drift.hollowfern.sbs",
-      "port": 8443,
-      "secret": "ee7b88770ceb78552af727c65eaa0a19eb786170692e6f7a6f6e2e7275",
-      "channels": [
-        "MTProxy4free"
-      ],
-      "ping_ms": 171.9
-    },
-    {
-      "server": "prism.hollowfern.sbs",
-      "port": 8443,
-      "secret": "ee1bd9c3cfe4bd05df0ee13c3b3450389d786170692e6f7a6f6e2e7275",
-      "channels": [
-        "MTProxy4free"
-      ],
-      "ping_ms": 173.5
-    },
-    {
-      "server": "solar.velvetoak.work",
-      "port": 8443,
-      "secret": "eeab3ec73621d6896336fc0b48b41860ec786170692e6f7a6f6e2e7275",
-      "channels": [
-        "MTProxy4free"
-      ],
-      "ping_ms": 173.8
-    },
-    {
-      "server": "tg24.telehelp.top",
-      "port": 443,
-      "secret": "ee42f62948d9f40557b61c2e8b41effed164726976652e676f6f676c652e636f6d",
-      "channels": [
-        "telehelp"
-      ],
-      "ping_ms": 175.1
-    },
-    {
-      "server": "orbit.telehelp.top",
-      "port": 443,
-      "secret": "eeca42440ff53ac80d54a90cdad584e47f64726976652e676f6f676c652e636f6d",
-      "channels": [
-        "telehelp"
-      ],
-      "ping_ms": 187.2
-    },
-    {
-      "server": "mt3.telehelp.one",
-      "port": 443,
-      "secret": "ee87b91f08aada2a977e7aef5cc910d4446d74332e74656c6568656c702e6f6e65",
-      "channels": [
-        "telehelp"
-      ],
-      "ping_ms": 1173.0
-    },
-    {
-      "server": "th4.telehelp.one",
-      "port": 443,
-      "secret": "eec8e6e334c95ce7734799f9d63e0ce2b07468342e74656c6568656c702e6f6e65",
-      "channels": [
-        "telehelp"
-      ],
-      "ping_ms": 1173.5
-    },
-    {
-      "server": "waw.telehelp.one",
-      "port": 443,
-      "secret": "ee8a971b10267e5b9690610869ade37e7a7761772e74656c6568656c702e6f6e65",
-      "channels": [
-        "telehelp"
-      ],
-      "ping_ms": 1190.2
+      "ping_ms": 126.7
     },
     {
       "server": "shard.telehelp.one",
@@ -846,16 +603,196 @@
       "channels": [
         "telehelp"
       ],
-      "ping_ms": 1210.4
+      "ping_ms": 126.8
     },
     {
-      "server": "ru1.telehelp.top",
+      "server": "mio.mozitop.co.uk",
+      "port": 8443,
+      "secret": "eeNEgYdJvXrFGRMCIMJdCQ",
+      "channels": [
+        "TProxyRU"
+      ],
+      "ping_ms": 126.9
+    },
+    {
+      "server": "premium.speed-benz.co.uk",
+      "port": 8443,
+      "secret": "eeNEgYdJvXrFGRMCIMJdCQ",
+      "channels": [
+        "TProxyRU"
+      ],
+      "ping_ms": 126.9
+    },
+    {
+      "server": "tvoi.click",
       "port": 443,
-      "secret": "ee2b867f9c2ab429ed3b5abcaa1fd90f5864726976652e676f6f676c652e636f6d",
+      "secret": "eea83df4f3734cf67efb5ede2d0810360274766f692e636c69636b",
+      "channels": [
+        "TProxyRU"
+      ],
+      "ping_ms": 127.3
+    },
+    {
+      "server": "feed.telehelp.one",
+      "port": 443,
+      "secret": "eef22675c689a74cb5ae135bd0732ee614666565642e74656c6568656c702e6f6e65",
       "channels": [
         "telehelp"
       ],
-      "ping_ms": 1214.8
+      "ping_ms": 129.4
+    },
+    {
+      "server": "sun.velvetoak.work",
+      "port": 8443,
+      "secret": "ee867b18bdfca1397fc68487c09870390a786170692e6f7a6f6e2e7275",
+      "channels": [
+        "MTProxy4free"
+      ],
+      "ping_ms": 129.8
+    },
+    {
+      "server": "th2.telehelp.one",
+      "port": 443,
+      "secret": "ee4ddeec15f16eb81e2d2cc9d9be9b38747468322e74656c6568656c702e6f6e65",
+      "channels": [
+        "telehelp"
+      ],
+      "ping_ms": 130.0
+    },
+    {
+      "server": "planet.velvetoak.work",
+      "port": 8443,
+      "secret": "eea144ff55d6bbfb8b2372e602ef58005a786170692e6f7a6f6e2e7275",
+      "channels": [
+        "MTProxy4free"
+      ],
+      "ping_ms": 130.0
+    },
+    {
+      "server": "tide.hollowfern.sbs",
+      "port": 8443,
+      "secret": "eef846755b3f591762aa890184e5047673786170692e6f7a6f6e2e7275",
+      "channels": [
+        "MTProxy4free"
+      ],
+      "ping_ms": 131.5
+    },
+    {
+      "server": "anchor.velvetoak.work",
+      "port": 8443,
+      "secret": "ee187e4005485ce2362f66ccea6b24ea9b786170692e6f7a6f6e2e7275",
+      "channels": [
+        "MTProxy4free"
+      ],
+      "ping_ms": 133.0
+    },
+    {
+      "server": "mt15.telehelp.one",
+      "port": 443,
+      "secret": "ee4f83bc0350eb3a47a78878a1eaa18eab6d7431352e74656c6568656c702e6f6e65",
+      "channels": [
+        "telehelp"
+      ],
+      "ping_ms": 133.2
+    },
+    {
+      "server": "lark.hollowfern.sbs",
+      "port": 8443,
+      "secret": "ee94d81a9e4f6c68cc70a0334ec2241b4a786170692e6f7a6f6e2e7275",
+      "channels": [
+        "MTProxy4free"
+      ],
+      "ping_ms": 134.1
+    },
+    {
+      "server": "stack.telehelp.one",
+      "port": 443,
+      "secret": "ee8805fd1ca39b2f1c4ade997317beb5d4737461636b2e74656c6568656c702e6f6e65",
+      "channels": [
+        "telehelp"
+      ],
+      "ping_ms": 134.2
+    },
+    {
+      "server": "iron.hollowfern.sbs",
+      "port": 8443,
+      "secret": "ee061d679899db3826a766f508ce5a0f2b786170692e6f7a6f6e2e7275",
+      "channels": [
+        "MTProxy4free"
+      ],
+      "ping_ms": 134.4
+    },
+    {
+      "server": "peer.telehelp.one",
+      "port": 443,
+      "secret": "ee15a419a642557bfd9f12622f673185f1706565722e74656c6568656c702e6f6e65",
+      "channels": [
+        "telehelp"
+      ],
+      "ping_ms": 136.2
+    },
+    {
+      "server": "maple.hollowfern.sbs",
+      "port": 8443,
+      "secret": "eeea5341f440e3d049288ab6938baf4a48786170692e6f7a6f6e2e7275",
+      "channels": [
+        "MTProxy4free"
+      ],
+      "ping_ms": 136.5
+    },
+    {
+      "server": "planet.lanternmoss.top",
+      "port": 8443,
+      "secret": "ee513efe1f2efd57ba68031868ed4cf2bf786170692e6f7a6f6e2e7275",
+      "channels": [
+        "MTProxy4free"
+      ],
+      "ping_ms": 139.6
+    },
+    {
+      "server": "onyx.lanternmoss.top",
+      "port": 8443,
+      "secret": "ee704c9352bad79b00f1e0677722777156786170692e6f7a6f6e2e7275",
+      "channels": [
+        "MTProxy4free"
+      ],
+      "ping_ms": 142.3
+    },
+    {
+      "server": "river.lanternmoss.top",
+      "port": 8443,
+      "secret": "ee063d7030a230049d620c8cc54de8ec5e786170692e6f7a6f6e2e7275",
+      "channels": [
+        "MTProxy4free"
+      ],
+      "ping_ms": 143.2
+    },
+    {
+      "server": "pulse.lanternmoss.top",
+      "port": 8443,
+      "secret": "ee1396a4274bee22581729ef48554b4c0e786170692e6f7a6f6e2e7275",
+      "channels": [
+        "MTProxy4free"
+      ],
+      "ping_ms": 144.7
+    },
+    {
+      "server": "frost.hollowfern.sbs",
+      "port": 8443,
+      "secret": "eee2e4aa087800d8ad12ebf6dfeb4cc971786170692e6f7a6f6e2e7275",
+      "channels": [
+        "MTProxy4free"
+      ],
+      "ping_ms": 148.2
+    },
+    {
+      "server": "fast.love-internet.xyz",
+      "port": 4515,
+      "secret": "eee9a4f23b1d768c04a8d7f39120ca5b6e626973636f7474692e79656b74616e65742e636f6d",
+      "channels": [
+        "ProxyFree_Ru"
+      ],
+      "ping_ms": 151.6
     },
     {
       "server": "mt7.telehelp.one",
@@ -864,43 +801,34 @@
       "channels": [
         "telehelp"
       ],
-      "ping_ms": 1216.9
+      "ping_ms": 151.6
     },
     {
-      "server": "alo.acharbashi.info",
-      "port": 4515,
-      "secret": "eee9a4f23b1d768c04a8d7f39120ca5b6e626973636f7474692e79656b74616e65742e636f6d",
-      "channels": [
-        "ProxyFree_Ru"
-      ],
-      "ping_ms": 1217.5
-    },
-    {
-      "server": "mt1.telehelp.one",
+      "server": "lis.telehelp.one",
       "port": 443,
-      "secret": "ee0efcb44044f3053de461d1d9718b54486d74312e74656c6568656c702e6f6e65",
+      "secret": "ee2777144f185d92456f9eed587f52a9366c69732e74656c6568656c702e6f6e65",
       "channels": [
         "telehelp"
       ],
-      "ping_ms": 1232.3
+      "ping_ms": 154.0
     },
     {
-      "server": "russia.knox-proxy.world",
-      "port": 4515,
-      "secret": "eee9a4f23b1d768c04a8d7f39120ca5b6e626973636f7474692e79656b74616e65742e636f6d",
-      "channels": [
-        "ProxyFree_Ru"
-      ],
-      "ping_ms": 1292.3
-    },
-    {
-      "server": "base.telehelp.one",
+      "server": "waw.telehelp.one",
       "port": 443,
-      "secret": "ee93f7f188c13499df8870cc1b4e48b215626173652e74656c6568656c702e6f6e65",
+      "secret": "ee8a971b10267e5b9690610869ade37e7a7761772e74656c6568656c702e6f6e65",
       "channels": [
         "telehelp"
       ],
-      "ping_ms": 2198.7
+      "ping_ms": 1146.7
+    },
+    {
+      "server": "dub.telehelp.one",
+      "port": 443,
+      "secret": "eea0afbf89dbef1b3b07e4b86ac0ee01c66475622e74656c6568656c702e6f6e65",
+      "channels": [
+        "telehelp"
+      ],
+      "ping_ms": 1150.0
     },
     {
       "server": "store.telehelp.one",
@@ -909,7 +837,79 @@
       "channels": [
         "telehelp"
       ],
-      "ping_ms": 2201.9
+      "ping_ms": 1177.3
+    },
+    {
+      "server": "dock.telehelp.one",
+      "port": 443,
+      "secret": "ee6b3cc9d24d154f595fd2e72d93239075646f636b2e74656c6568656c702e6f6e65",
+      "channels": [
+        "telehelp"
+      ],
+      "ping_ms": 1189.8
+    },
+    {
+      "server": "mesh.telehelp.one",
+      "port": 443,
+      "secret": "eeb23b51a2cb51c25c99500b633372b5f56d6573682e74656c6568656c702e6f6e65",
+      "channels": [
+        "telehelp"
+      ],
+      "ping_ms": 2176.1
+    },
+    {
+      "server": "prg.telehelp.one",
+      "port": 443,
+      "secret": "ee917501d5d540fbf0941b28b4582987c17072672e74656c6568656c702e6f6e65",
+      "channels": [
+        "telehelp"
+      ],
+      "ping_ms": 2181.7
+    },
+    {
+      "server": "otp.telehelp.one",
+      "port": 443,
+      "secret": "ee48f7567458cf3a72f872535c1a1cf88b6f74702e74656c6568656c702e6f6e65",
+      "channels": [
+        "telehelp"
+      ],
+      "ping_ms": 2186.5
+    },
+    {
+      "server": "alo.acharbashi.info",
+      "port": 4515,
+      "secret": "eee9a4f23b1d768c04a8d7f39120ca5b6e626973636f7474692e79656b74616e65742e636f6d",
+      "channels": [
+        "ProxyFree_Ru"
+      ],
+      "ping_ms": 2257.4
+    },
+    {
+      "server": "russia.knox-proxy.world",
+      "port": 4515,
+      "secret": "eee9a4f23b1d768c04a8d7f39120ca5b6e626973636f7474692e79656b74616e65742e636f6d",
+      "channels": [
+        "ProxyFree_Ru"
+      ],
+      "ping_ms": 2279.1
+    },
+    {
+      "server": "grid.telehelp.one",
+      "port": 443,
+      "secret": "ee258864f631fe76ce61affbd66d08ca25677269642e74656c6568656c702e6f6e65",
+      "channels": [
+        "telehelp"
+      ],
+      "ping_ms": 2640.0
+    },
+    {
+      "server": "th4.telehelp.one",
+      "port": 443,
+      "secret": "eec8e6e334c95ce7734799f9d63e0ce2b07468342e74656c6568656c702e6f6e65",
+      "channels": [
+        "telehelp"
+      ],
+      "ping_ms": 2640.8
     }
   ]
 }
